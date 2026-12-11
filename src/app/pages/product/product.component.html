@@ -1,0 +1,52 @@
+<section class="container product-page">
+
+  <a routerLink="/" class="back-link">
+    ← Retour au catalogue
+  </a>
+
+  @if (product; as item) {
+
+    <div class="product-details">
+
+      <div class="product-image">
+        <img
+          [src]="item.image"
+          [alt]="'Figurine de ' + item.name"
+        >
+      </div>
+
+      <div class="product-information">
+
+        <span class="hero-label">Figurine artisanale</span>
+
+        <h1>{{ item.name }}</h1>
+
+        <p class="product-price">
+          {{ item.price.toFixed(2).replace('.', ',') }} €
+        </p>
+
+        <h2>Description</h2>
+
+        <p>{{ item.description }}</p>
+
+        <a
+          routerLink="/a-propos"
+          fragment="contact"
+          class="btn-primary"
+        >
+          Contacter l'entreprise
+        </a>
+
+      </div>
+
+    </div>
+
+  } @else {
+
+    <h1>Produit introuvable</h1>
+
+    <p>Cette figurine n'existe pas dans notre catalogue.</p>
+
+  }
+
+</section>

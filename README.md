@@ -1,59 +1,96 @@
-# AuPetitVillage
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.3.43.
+# Au petit village
 
-## Development server
+## Présentation du projet
 
-To start a local development server, run:
+Au petit village est un site web développé avec Angular dans le cadre de ma formation en développement web.
 
-```bash
-ng serve
-```
+Il présente une entreprise spécialisée dans la confection de figurines artisanales inspirées des aventures d'Astérix et Obélix.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Fonctionnalités
 
-## Code scaffolding
+- Présentation de l'entreprise.
+- Catalogue de figurines.
+- Recherche des produits par nom.
+- Tri par prix croissant et décroissant.
+- Consultation des fiches produits.
+- Page À propos et section Contact.
+- Navigation entre les pages.
+- Interface responsive adaptée aux ordinateurs, tablettes et mobiles.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Technologies utilisées
 
-```bash
-ng generate component component-name
-```
+- Angular 20
+- TypeScript
+- HTML5
+- SCSS
+- Bootstrap Icons
+- Git et GitHub
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Architecture du projet
 
-```bash
-ng generate --help
-```
+Le projet repose sur cinq composants principaux :
 
-## Building
+- HeaderComponent
+- FooterComponent
+- HomeComponent
+- AboutComponent
+- ProductComponent
 
-To build the project run:
+Le service ProductsService centralise l'accès aux données.
 
-```bash
-ng build
-```
+Deux pipes personnalisés permettent de gérer le catalogue :
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+- SortByPricePipe : tri des produits par prix.
+- FilterByNamePipe : recherche des produits par nom.
 
-## Running unit tests
+Le routing Angular assure la navigation entre les trois routes de l'application. ActivatedRoute permet de récupérer l'identifiant du produit sélectionné.
 
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+## Installation
 
-```bash
-ng test
-```
+Prérequis : Node.js et npm.
 
-## Running end-to-end tests
+Installer les dépendances :
 
-For end-to-end (e2e) testing, run:
+    npm ci
 
-```bash
-ng e2e
-```
+Lancer le serveur de développement :
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+    npm start
 
-## Additional Resources
+Accéder à l'application :
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+    http://localhost:4200
+
+## Compilation
+
+    npx ng build
+
+## Charte graphique
+
+- Beige : #F9D0A3
+- Jaune : #FDD90B
+- Noir : #151217
+- Rouge : #DA001E
+
+Polices : Bubbleboddy Neue et Comfortaa.
+
+## Sécurité et qualité
+
+- Utilisation du système de templates Angular.
+- Typage des données avec TypeScript.
+- Séparation des composants, des données et des services.
+- Gestion des produits inexistants.
+- Protection des liens externes avec noopener et noreferrer.
+- Navigation accessible au clavier.
+
+## Limites
+
+Ce projet est réalisé dans un cadre pédagogique.
+Les produits, les prix et les coordonnées sont des données de démonstration.
+Les liens vers les réseaux sociaux sont provisoires.
+Aucun système de paiement n'est intégré.
+
+## Auteur
+
+Eugène TOSSA

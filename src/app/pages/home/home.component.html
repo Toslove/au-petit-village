@@ -1,0 +1,101 @@
+<section class="hero">
+  <div class="container hero-content">
+
+    <span class="hero-label">Créations artisanales</span>
+
+    <h1>Bienvenue Au petit village</h1>
+
+    <p>
+      Retrouvez les personnages emblématiques des aventures
+      d'Astérix et Obélix à travers notre collection de figurines
+      artisanales faites main.
+    </p>
+
+    <a href="#catalogue" class="btn-primary">
+      Découvrir nos figurines
+    </a>
+
+  </div>
+</section>
+
+<section id="catalogue" class="catalogue container">
+
+  <h2>Notre collection</h2>
+
+  <p>
+    Découvrez nos figurines et retrouvez vos personnages préférés.
+  </p>
+
+  <div class="catalogue-controls">
+
+    <div class="form-group">
+      <label for="search">Rechercher une figurine</label>
+
+      <input
+        id="search"
+        type="search"
+        placeholder="Exemple : Astérix"
+        (input)="onSearch($event)"
+      >
+    </div>
+
+    <div class="form-group">
+      <label for="sort">Trier par prix</label>
+
+      <select id="sort" (change)="onSort($event)">
+        <option value="">Tous les produits</option>
+        <option value="asc">Prix croissant</option>
+        <option value="desc">Prix décroissant</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="products-grid">
+
+    @for (
+      product of products
+        | filterByName: search
+        | sortByPrice: sortOrder;
+      track product.id
+    ) {
+
+      <article class="product-card">
+
+        <a [routerLink]="['/produit', product.id]">
+
+          <img
+            [src]="product.image"
+            [alt]="'Figurine de ' + product.name"
+            loading="lazy"
+          >
+
+          <div class="product-card-content">
+
+            <h3>{{ product.name }}</h3>
+
+            <p class="product-price">
+              {{ product.price.toFixed(2).replace('.', ',') }} €
+            </p>
+
+            <span class="btn-primary">
+              Voir la figurine
+            </span>
+
+          </div>
+
+        </a>
+
+      </article>
+
+    } @empty {
+
+      <p class="empty-message">
+        Aucune figurine ne correspond à votre recherche.
+      </p>
+
+    }
+
+  </div>
+
+</section>
